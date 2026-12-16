@@ -2,13 +2,13 @@
   "slides": [
     {
       "type": "image",
-      "image": "/Desktop/past-events/2026/diwali2026.png",
-      "endDate": "2026-11-08",
-      "duration": 6
+      "image": "/Desktop/past-events/2027/new-year-2027.png",
+      "endDate": "2027-01-01",
+      "duration": 8
     },
     {
       "type": "image",
-      "image": "/Desktop/past-events/weekly_shiv_2.jpg",
+      "image": "/Desktop/past-events/weeklyshiv2027.png",
       "duration": 3,
       "recurrence": {
         "type": "weekly",
@@ -17,7 +17,7 @@
     },
     {
       "type": "image",
-      "image": "/Desktop/past-events/supplies.jpg",
+      "image": "/Desktop/past-events/supplies2027.png",
       "duration": 6
     },
     {

@@ -1,4 +1,4 @@
-const VERSION = "v7";
+const VERSION = "v9";
 const SHELL_CACHE = `sml-display-shell-${VERSION}`;
 const RUNTIME_CACHE = `sml-display-runtime-${VERSION}`;
 
@@ -13,6 +13,7 @@ const SHELL_ASSETS = [
   "/display/config.json",
   "/display/playlist.json",
   "/2026-events.json",
+  "/2027-events.json",
   "/display/manifest.webmanifest",
   "/Desktop/Lotus-new.svg",
   "/icon.svg"
