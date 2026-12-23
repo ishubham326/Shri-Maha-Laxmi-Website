@@ -12,16 +12,6 @@
     linear-gradient(90deg, #3b036448, #3d056ff2 39%, #3d056ff2 61%, #40056f66),
     url("./ghat.webp");
 }
-a.secondary-link::after {
-  content: "";
-  width: 0.88em;
-  height: 0.74em;
-  flex: none;
-  font-size: inherit;
-  background: currentColor;
-  -webkit-mask: url("./arrow-right.svg") center / contain no-repeat;
-  mask: url("./arrow-right.svg") center / contain no-repeat;
-}
 
 /*---------------Hero---------------*/
 /* The ring is already in the artwork. Only the light behind Maa changes. */
@@ -241,11 +231,11 @@ a.secondary-link::after {
       transform: scale(0.97);
     }
     a.secondary-link:focus-visible::after {
-      transform: translateX(5px);
+      translate: 5px;
     }
     @media (hover: hover) {
       a.secondary-link:hover::after {
-        transform: translateX(5px);
+        translate: 5px;
       }
       .poster:hover {
         transform: translateY(-4px);
@@ -287,6 +277,7 @@ html.motion-off {
 .motion-off .button-links,
 .motion-off .stack .front,
 .motion-off a.secondary-link::after {
+  translate: none;
   transition: none;
   transform: none;
 }
@@ -301,6 +292,7 @@ html.motion-off {
   .button-links:hover,
   .stack:hover .front,
   a.secondary-link:hover::after {
+    translate: none;
     transform: none;
   }
   .button-links,

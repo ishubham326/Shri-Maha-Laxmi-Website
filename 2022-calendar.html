@@ -12,6 +12,7 @@
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#530595" />
     <link rel="stylesheet" href="/styles/mandir.css" />
+    <link rel="stylesheet" href="/styles/calendar-actions.css" />
 
     <script src="/main.js" defer></script>
     <script src="/events.js" defer></script>
@@ -35,6 +36,16 @@
       <h1>2022 Hindu calendar</h1>
     </div>
     <div class="container annual-calendar">
+      <div class="calendar-actions" role="group" aria-label="Calendar actions">
+        <a class="button-links purple" href="/Calendar%20Event%20Files/Calendar-2022-SML.jpg">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m3 17 4-4 3 3 6-6 5 5" />
+          </svg>
+          View Calendar Image
+        </a>
+      </div>
       <section class="cal-download-buttons">
         <label class="search"
           ><svg aria-hidden="true">
@@ -46,21 +57,8 @@
             placeholder="Search for an event..."
         /></label>
         <label class="year-picker"
-          >Year<select id="calendar-year"></select
+          ><span>Year</span><select id="calendar-year" aria-label="Year"></select
         ></label>
-        <a
-          class="secondary-link"
-          href="Calendar Event Files/Calendar-2022-SML.jpg"
-          target="_blank"
-          rel="noopener"
-          >Download calendar image</a
-        ><a
-          class="secondary-link"
-          href="webcal://calendar.google.com/calendar/ical/6tocqceq69kqajn5oijk83n9uc%40group.calendar.google.com/public/basic.ics"
-          target="_blank"
-          rel="noopener"
-          >Calendar subscription</a
-        >
       </section>
       <p id="calendar-status" role="status" hidden></p>
     </div>

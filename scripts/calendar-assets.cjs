@@ -45,7 +45,7 @@ function artwork(year, base) {
 
   // Center the mandala on the top edge and fade it into solid purple halfway down.
   const purple = '#35085b';
-  render(`${base}-180.png`, 180, 180, `
+  const icon = `
     <linearGradient id="wash" x2="0" y2=".78">
       <stop stop-color="#9151bd"/>
       <stop offset="1" stop-color="${purple}"/>
@@ -59,7 +59,14 @@ function artwork(year, base) {
     <rect width="180" height="180" fill="url(#fade)"/>
     <image x="49" y="51" width="82" height="46.74" xlink:href="data:image/svg+xml;base64,${lotus}"/>
     ${label(openSans, year, 53, 90, 153, paper, true)}
-  `);
+  `;
+  render(`${base}-180.png`, 180, 180, icon);
+  if (year === '2027') {
+    for (const size of [192, 512]) {
+      render(`${base}-${size}.png`, size, size,
+        `<g transform="scale(${size / 180})">${icon}</g>`);
+    }
+  }
 }
 
 for (const page of fs.readdirSync('.').filter(name => /^\d{4}-calendar\.html$/.test(name))) {

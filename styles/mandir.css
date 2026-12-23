@@ -209,14 +209,9 @@ nav a[aria-current]:after {
 }
 
 .contact {
-  border: 1px solid #f7cc20;
-  color: #f7cc20;
   height: 40px;
-  padding: 0 24px;
-  font-size: 1rem;
 }
 
-.contact:hover,
 .primary {
   background: #f7cc20;
   color: #380463;
@@ -446,13 +441,14 @@ h1 em {
   place-items: center;
 }
 
-:is(.month-head, #photo div, .slide-nav) button:after {
+:is(.month-head, #photo div, .slide-nav) button:after,
+.secondary-link:after {
   content: "";
   width: 8px;
   height: 8px;
   border: solid currentColor;
   border-width: 2px 2px 0 0;
-  transform: rotate(45deg);
+  rotate: 45deg;
   margin-right: 4px;
 }
 
@@ -501,7 +497,10 @@ select {
   font-size: 1rem;
 }
 
-#dates small {
+:is(#dates, .month-rec) small {
+  min-width: 3em;
+  flex-shrink: 0;
+  white-space: nowrap;
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.065em;
@@ -1430,16 +1429,11 @@ body:has(dialog[open]) {
   width: fit-content;
 }
 .secondary-link:after {
-  content: "";
-  width: 0.8em;
-  height: 0.84em;
-  background: currentColor;
-  mask: url("/Desktop/arrow-right.svg") center/contain no-repeat;
-  -webkit-mask: url("/Desktop/arrow-right.svg") center/contain no-repeat;
-  transition: transform 0.2s;
+  flex: none;
+  transition: translate 0.2s;
 }
 .secondary-link:hover:after {
-  transform: translateX(4px);
+  translate: 4px;
 }
 
 .intro .secondary-link {
@@ -1448,10 +1442,6 @@ body:has(dialog[open]) {
 
 .service-list .secondary-link {
   margin-top: auto;
-}
-
-.past {
-  font-size: 1rem;
 }
 
 .minor a:hover,
@@ -1475,12 +1465,12 @@ footer a:not(.nav-logo):hover {
   padding-inline: 16px;
   gap: 8px;
 }
-.social-links .instagram {
+.button-links.purple-outline {
   border: 1px solid #530595;
   color: #530595;
   background: rgba(255, 255, 255, 0.7333333333);
 }
-.social-links .instagram:hover {
+.button-links.purple-outline:hover {
   background: white;
 }
 
@@ -2018,5 +2008,16 @@ body {
   }
   .cal-download-buttons .secondary-link {
     font-size: 0.875rem;
+  }
+}
+
+@media (min-width: 851px) {
+  .booking .packages {
+    align-items: stretch;
+  }
+
+  .booking .packages > div {
+    display: grid;
+    grid-template-rows: 1fr auto;
   }
 }/*# sourceMappingURL=mandir.css.map */

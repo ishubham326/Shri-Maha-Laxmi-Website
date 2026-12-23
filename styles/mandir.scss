@@ -212,13 +212,8 @@ nav a[aria-current]:after {
   transform: translateY(-2px);
 }
 .contact {
-  border: 1px solid #f7cc20;
-  color: $yellow;
   height: 40px;
-  padding: 0 $space-6;
-  font-size: 1rem;
 }
-.contact:hover,
 .primary {
   background: $yellow;
   color: $deep-purple;
@@ -418,13 +413,14 @@ h1 em {
   display: grid;
   place-items: center;
 }
-:is(.month-head, #photo div, .slide-nav) button:after {
+:is(.month-head, #photo div, .slide-nav) button:after,
+.secondary-link:after {
   content: "";
   width: 8px;
   height: 8px;
   border: solid currentColor;
   border-width: 2px 2px 0 0;
-  transform: rotate(45deg);
+  rotate: 45deg;
   margin-right: $space-1;
 }
 :is(.month-head, #photo div, .slide-nav) .prev {
@@ -463,7 +459,10 @@ select {
   color: $dark-purple;
   font-size: 1rem;
 }
-#dates small {
+:is(#dates, .month-rec) small {
+  min-width: 3em;
+  flex-shrink: 0;
+  white-space: nowrap;
   font-size: $text-xs;
   text-transform: uppercase;
   letter-spacing: 0.065em;
@@ -1326,16 +1325,11 @@ body:has(dialog[open]) {
   gap: 0.55em;
   width: fit-content;
   &:after {
-    content: "";
-    width: 0.8em;
-    height: 0.84em;
-    background: currentColor;
-    mask: url("/Desktop/arrow-right.svg") center/contain no-repeat;
-    -webkit-mask: url("/Desktop/arrow-right.svg") center/contain no-repeat;
-    transition: transform 0.2s;
+    flex: none;
+    transition: translate 0.2s;
   }
   &:hover:after {
-    transform: translateX(4px);
+    translate: 4px;
   }
 }
 .intro .secondary-link {
@@ -1343,9 +1337,6 @@ body:has(dialog[open]) {
 }
 .service-list .secondary-link {
   margin-top: auto;
-}
-.past {
-  font-size: 1rem;
 }
 .minor a:hover,
 footer a:not(.nav-logo):hover,
@@ -1365,13 +1356,13 @@ footer a:not(.nav-logo):hover {
     padding-inline: $space-4;
     gap: $space-2;
   }
-  .instagram {
-    border: 1px solid $dark-purple;
-    color: $dark-purple;
-    background: #ffffffbb;
-    &:hover {
-      background: white;
-    }
+}
+.button-links.purple-outline {
+  border: 1px solid $dark-purple;
+  color: $dark-purple;
+  background: #ffffffbb;
+  &:hover {
+    background: white;
   }
 }
 #calendar .minor {
@@ -1867,5 +1858,16 @@ body {
   }
   .cal-download-buttons .secondary-link {
     font-size: $text-sm;
+  }
+}
+
+@media (min-width: 851px) {
+  .booking .packages {
+    align-items: stretch;
+  }
+
+  .booking .packages > div {
+    display: grid;
+    grid-template-rows: 1fr auto;
   }
 }

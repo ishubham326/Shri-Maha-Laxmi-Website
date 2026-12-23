@@ -23,6 +23,9 @@
 
     <script src="/main.js" defer></script>
     <script src="/events.js" defer></script>
+    <script src="/calendar-actions.js" defer></script>
+    <link rel="manifest" href="/calendar.webmanifest" />
+    <link rel="stylesheet" href="/styles/calendar-actions.css" />
     <link rel="stylesheet" href="/motion/motion.css" />
     <script src="/motion/motion.js" defer></script>
     <meta property="og:image" content="https://laxmimandir.com/calendar-assets/2027-og.png" />
@@ -43,6 +46,26 @@
       <h1>2027 Hindu calendar</h1>
     </div>
     <div class="container annual-calendar">
+      <div class="calendar-actions" role="group" aria-label="Calendar actions">
+        <a class="button-links purple" href="/Calendar%20Event%20Files/2027-min.png">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="3" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="m3 17 4-4 3 3 6-6 5 5" />
+          </svg>
+          View Calendar Image
+        </a>
+        <button class="button-links purple-outline" data-open="subscribe-calendar" aria-label="Subscribe to Calendar" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="/Desktop/icons.svg#cal" /></svg>
+          <span>Subscribe<span class="action-detail"> to Calendar</span></span>
+        </button>
+        <button class="button-links purple-outline" id="install-calendar" aria-label="Add to Home Screen" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path d="M3 10 12 2l9 8v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1ZM12 10v7m-3.5-3.5h7"/>
+          </svg>
+          <span><span class="action-detail">Add to </span>Home Screen</span>
+        </button>
+      </div>
       <section class="cal-download-buttons">
         <label class="search"
           ><svg aria-hidden="true">
@@ -54,19 +77,39 @@
             placeholder="Search for an event..."
         /></label>
         <label class="year-picker"
-          >Year<select id="calendar-year"></select
+          ><span>Year</span><select id="calendar-year" aria-label="Year"></select
         ></label>
-        <a
-          class="secondary-link"
-          href="/Calendar%20Event%20Files/2027-min.png"
-          target="_blank"
-          rel="noopener"
-          >Download calendar image</a
-        >
       </section>
       <p id="calendar-status" role="status" hidden></p>
     </div>
     <main id="calendar-container" class="container" data-year="2027"></main>
+    <dialog class="calendar-dialog" id="install-help" aria-labelledby="install-title">
+      <button class="x" aria-label="Close"><svg aria-hidden="true"><use href="/Desktop/icons.svg#close" /></svg></button>
+      <h2 id="install-title">Add to Home Screen</h2>
+      <ol id="apple-steps">
+        <li>Open this page in <strong>Safari</strong>.</li>
+        <li>Tap <strong>Share</strong> (the square with an up arrow).</li>
+        <li>Choose <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</li>
+      </ol>
+      <p id="browser-steps">Open this page in your browser outside the app. In the browser menu, choose <strong>Install app</strong> or <strong>Add to Home screen</strong>. If neither appears, bookmark this page.</p>
+    </dialog>
+    <dialog class="calendar-dialog" id="subscribe-calendar" aria-labelledby="subscribe-title">
+      <button class="x" aria-label="Close"><svg aria-hidden="true"><use href="/Desktop/icons.svg#close" /></svg></button>
+      <h2 id="subscribe-title">Subscribe to Calendar</h2>
+      <p>Subscribe once for updates and future years. Your calendar app decides when to refresh.</p>
+      <div class="calendar-providers">
+        <a class="secondary-link" id="apple-calendar">Apple Calendar</a>
+        <a class="secondary-link" id="google-calendar" target="_blank" rel="noopener">Google Calendar</a>
+        <a class="secondary-link" id="outlook-calendar" target="_blank" rel="noopener">Outlook</a>
+      </div>
+      <p>For Google Calendar, use a computer. If a link doesn’t open, copy the URL and choose “From URL” or “Subscribe from web” in your calendar.</p>
+      <label for="feed-url">Subscription URL</label>
+      <div class="feed-copy">
+        <input id="feed-url" type="url" readonly value="https://laxmimandir.com/calendar.ics" />
+        <button class="button-links purple" id="copy-feed">Copy</button>
+      </div>
+      <div id="copy-status" role="status"></div>
+    </dialog>
     <footer>
       <a href="tel:+19055316985">Acharya Shukla · 905-531-6985</a>
     </footer>

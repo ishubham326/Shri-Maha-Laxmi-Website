@@ -17,7 +17,7 @@ header.innerHTML = `
       <a href="/#priest">Pandit Ji</a>
       <a href="/#services">Services</a>
     </nav>
-    <button class="button-links contact" data-open="visit"><svg aria-hidden="true"><use href="/Desktop/icons.svg#phone"/></svg> Contact us</button>
+    <button class="button-links outline contact" data-open="visit"><svg aria-hidden="true"><use href="/Desktop/icons.svg#phone"/></svg> Contact us</button>
     <button class="menu" id="nav-toggle" aria-controls="nav-menu" aria-label="Menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>

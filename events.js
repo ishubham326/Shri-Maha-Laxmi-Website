@@ -7,6 +7,12 @@ const yearPicker = document.getElementById("calendar-year");
 const searchInput = document.getElementById("searchInput");
 const calendarStatus = document.getElementById("calendar-status");
 
+const weekdayFormat = new Intl.DateTimeFormat("en-CA", { weekday: "short" });
+
+function weekday(year, month, day) {
+  return weekdayFormat.format(new Date(year, month, day));
+}
+
 function renderMonthlyCalendar(events, year) {
   const months = Object.keys(events);
   months.forEach((name, i) => picker.add(new Option(name + " " + year, i)));
@@ -23,15 +29,12 @@ function renderMonthlyCalendar(events, year) {
     });
     dates.replaceChildren();
     days.forEach((names, day) => {
-      const weekday = new Date(year, index, day).toLocaleDateString("en-CA", {
-        weekday: "short",
-      });
       const row = document.createElement("div");
       row.innerHTML =
         "<strong>" +
         String(day).padStart(2, "0") +
         "</strong><small>" +
-        weekday +
+        weekday(year, index, day) +
         "</small><span></span>";
       const eventContainer = row.querySelector("span");
       names.forEach(({ event, important }, nameIndex) => {
@@ -55,25 +58,16 @@ function renderMonthlyCalendar(events, year) {
 }
 
 /*=============== FULL YEAR CALENDAR ===============*/
-function formatEventLine(date, event, important) {
-  const dateStr = String(date).padStart(2, "0");
-  const eventStr = important ? "<strong>" + event + "</strong>" : event;
-  return (
-    '<p><span class="day">' +
-    dateStr +
-    "</span><span>" +
-    eventStr +
-    "</span></p>"
-  );
-}
-
 function renderCalendar(events) {
-  Object.entries(events).forEach(([month, items]) => {
+  Object.entries(events).forEach(([month, items], index) => {
     const monthDiv = document.createElement("div");
     monthDiv.className = "month-rec";
-    const lines = items.map((ev) =>
-      formatEventLine(ev.date, ev.event, ev.important),
-    );
+    const lines = items.map(({ date, event, important }) => {
+      const title = important ? `<strong>${event}</strong>` : event;
+      const day = String(date).padStart(2, "0");
+      const name = weekday(container.dataset.year, index, date);
+      return `<p><span class="day">${day}</span> <small>${name}</small> <span>${title}</span></p>`;
+    });
     monthDiv.innerHTML =
       "<h2>" + month + '</h2><div class="dates">' + lines.join("") + "</div>";
     container.append(monthDiv);
@@ -111,6 +105,12 @@ if (container) {
     "change",
     () => (location.href = "/" + yearPicker.value + "-calendar.html"),
   );
+  const compact = matchMedia("(max-width: 740px)");
+  function updateSearchHint() {
+    searchInput.placeholder = compact.matches ? "Search events" : "Search for an event...";
+  }
+  updateSearchHint();
+  compact.addEventListener("change", updateSearchHint);
   searchInput.addEventListener("input", search);
   // Earlier calendars already have all dates in HTML. Keep the original entries.
   container.querySelectorAll(".dates p").forEach((row) => {

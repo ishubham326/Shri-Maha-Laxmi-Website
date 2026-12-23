@@ -1,0 +1,155 @@
+.calendar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin-bottom: 24px;
+}
+
+.calendar-actions .button-links {
+  padding-inline: 16px;
+  gap: 8px;
+}
+
+@media (min-width: 741px) {
+  #install-calendar {
+    border-color: transparent;
+    background: transparent;
+    padding-inline: 8px;
+  }
+}
+
+.calendar-dialog {
+  width: 480px;
+  padding: clamp(20px, 5vw, 32px);
+}
+
+.calendar-dialog h2 {
+  font-size: 2rem;
+  padding-right: 44px;
+  margin-bottom: 16px;
+}
+
+.calendar-dialog ol {
+  padding-left: 20px;
+  margin-bottom: 0;
+}
+
+.calendar-dialog li + li {
+  margin-top: 8px;
+}
+
+.calendar-providers {
+  display: grid;
+  margin-block: 12px;
+}
+
+.calendar-providers a {
+  min-height: 44px;
+  width: 100%;
+  justify-content: space-between;
+  border-bottom: 1px solid #e9e0ed;
+}
+
+.calendar-dialog label {
+  display: block;
+  margin: 16px 0 8px;
+  font-weight: 700;
+}
+
+.feed-copy {
+  display: flex;
+  gap: 8px;
+}
+
+.feed-copy input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 1rem;
+  color: inherit;
+  border: 1px solid #ddcfe9;
+  border-radius: 16px;
+  padding-inline: 12px;
+}
+
+#copy-status:not(:empty) {
+  margin-top: 8px;
+}
+
+@media (max-width: 740px) {
+  .calendar-actions {
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .calendar-actions .purple {
+    width: 100%;
+    height: auto;
+    min-height: 48px;
+    padding: 10px 12px;
+  }
+
+  .calendar-actions .purple-outline {
+    flex: 1;
+    min-height: 44px;
+    height: auto;
+    padding: 0;
+    gap: 6px;
+    font-size: 0.875rem;
+  }
+
+  .action-detail,
+  .year-picker span {
+    display: none;
+  }
+
+  .cal-download-buttons {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .cal-download-buttons .search,
+  .cal-download-buttons input {
+    min-width: 0;
+  }
+
+  .cal-download-buttons .search svg {
+    left: 12px;
+    width: 18px;
+  }
+
+  .cal-download-buttons input {
+    padding-inline: 38px 8px;
+  }
+
+  .cal-download-buttons input::placeholder {
+    font-size: 0.875rem;
+    color: #796787;
+    opacity: 1;
+  }
+
+  .cal-download-buttons select {
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+    padding-inline: 12px 32px;
+    background-position: right 10px center;
+  }
+}
+
+@media (max-width: 360px) {
+  .cal-download-buttons .search svg {
+    display: none;
+  }
+
+  .cal-download-buttons input {
+    padding-left: 10px;
+  }
+
+  .cal-download-buttons select {
+    padding-left: 8px;
+  }
+}

@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "build": "node scripts/calendar-assets.cjs"
+    "build": "node scripts/calendar-assets.cjs && node scripts/calendar-feed.cjs"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",

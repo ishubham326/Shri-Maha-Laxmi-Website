@@ -7,7 +7,7 @@ document
   .querySelector(".poster")
   .setAttribute("aria-label", "Enlarge poster · " + flyer.alt);
 document
-  .querySelectorAll("#save, .save")
+  .querySelectorAll("[data-poster-link]")
   .forEach((link) => (link.href = flyer.src));
 
 /*=============== ABOUT US PHOTO STACK ===============*/
