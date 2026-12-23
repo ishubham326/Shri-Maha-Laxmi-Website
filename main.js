@@ -1,241 +1,153 @@
-// Past Events Modal (Image Expand)
-document.addEventListener("DOMContentLoaded", function () {
-  const modal = document.getElementById("image-modal");
-  const modalImg = document.getElementById("image-modal-img");
-  const modalClose = document.getElementById("image-modal-close");
-  // Delegate click for all images in all grids
-  document.querySelectorAll(".past-events-grid img").forEach((img) => {
-    img.addEventListener("click", function () {
-      modal.classList.add("open");
-      modalImg.src = this.src;
-      modalImg.alt = this.alt;
-    });
-  });
-  // Close modal on X click
-  modalClose.addEventListener("click", function () {
-    modal.classList.remove("open");
-    modalImg.src = "";
-  });
-  // Close modal on outside click
-  modal.addEventListener("click", function (e) {
-    if (e.target === modal) {
-      modal.classList.remove("open");
-      modalImg.src = "";
-    }
-  });
-  // Optional: close on ESC key
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && modal.classList.contains("open")) {
-      modal.classList.remove("open");
-      modalImg.src = "";
-    }
-  });
-});
+/*=============== NAVIGATION & FOOTER ===============*/
+const logo = `
+  <a href="/" class="nav-logo">
+    <img src="/Desktop/Lotus-new.svg" alt="" />
+    <span>Shri Maha Laxmi<small>Hindu Heritage Society</small></span>
+  </a>`;
+
+const header = document.getElementById("header");
+header.innerHTML = `
+  <div class="container top">
+    ${logo}
+    <nav id="nav-menu" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/#event">Events</a>
+      <a href="/#calendar">Calendar</a>
+      <a href="/#about-us">About Us</a>
+      <a href="/#priest">Pandit Ji</a>
+      <a href="/#services">Services</a>
+    </nav>
+    <button class="button-links contact" data-open="visit"><svg aria-hidden="true"><use href="/Desktop/icons.svg#phone"/></svg> Contact us</button>
+    <button class="menu" id="nav-toggle" aria-controls="nav-menu" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>`;
+
+if (document.querySelector(".hero")) {
+  header.querySelector("nav a").setAttribute("aria-current", "page");
+}
+
+document.querySelector("footer").innerHTML = `
+  <div class="container foot">
+    ${logo}
+    <div>
+      <strong>Visit the mandir</strong>
+      <a href="https://goo.gl/maps/CMY5nqvBB1fF7ebEA">370 Highway 8, Stoney Creek<br>Ontario L8G 1E9</a>
+      <span>Open daily 8 AM – 8 PM</span>
+    </div>
+    <div>
+      <strong>Contact</strong>
+      <a href="tel:+19055316985">Acharya Shukla · 905-531-6985</a>
+      <a href="tel:+19055180514">Mamta Rani · 905-518-0514</a>
+      <a href="/connect-with-us.html">Connect with us</a>
+    </div>
+    <div>
+      <strong>Explore</strong>
+      <a href="/gallery.html">Image gallery</a>
+      <a href="/past-events.html">Past events</a>
+      <a href="/booking-prices.html">Hall booking</a>
+    </div>
+    <div>
+      <strong>Connect</strong>
+      <a href="https://chat.whatsapp.com/EEKx87cZnecJ22CCb3NQo1">WhatsApp</a>
+      <a href="https://www.instagram.com/shrimahalaxmihhs/">Instagram</a>
+      <a href="https://www.fb.com/stoneycreektemple/">Facebook</a>
+    </div>
+  </div>`;
+
+document.body.insertAdjacentHTML(
+  "beforeend",
+  `
+  <a id="scroll-up" class="scrollup" aria-label="Back to top" href="#header" hidden><img src="/Desktop/arrow-right.svg" alt="" /></a>
+  <dialog id="visit" aria-labelledby="contactTitle"><button class="x" aria-label="Close"><svg><use href="/Desktop/icons.svg#close"/></svg></button>
+<div class="eyebrow">Shri Maha Laxmi Mandir</div><h2 id="contactTitle">Contact us</h2>
+<p>370 Highway 8, Stoney Creek, ON L8G 1E9<br>Open daily 8 AM – 8 PM · Aarti at 7 PM</p>
+<a class="line" href="tel:+19055316985"><svg><use href="/Desktop/icons.svg#phone"/></svg>Acharya Shukla <b>905-531-6985</b></a>
+<a class="line" href="tel:+19055180514"><svg><use href="/Desktop/icons.svg#phone"/></svg>Mamta Rani <b>905-518-0514</b></a>
+<a class="button-links purple" href="https://www.google.com/maps/dir/?api=1&amp;destination=370+Highway+8+Stoney+Creek+ON+L8G+1E9" target="_blank" rel="noopener">Get directions</a></dialog>
+
+`,
+);
+
 /*=============== SHOW MENU ===============*/
-const navMenu = document.getElementById("nav-menu"),
-  navToggle = document.getElementById("nav-toggle"),
-  navClose = document.getElementById("nav-close");
+const navMenu = document.getElementById("nav-menu");
+const navToggle = document.getElementById("nav-toggle");
 
-/*===== MENU SHOW =====*/
-/* Validate if constant exists */
-if (navToggle) {
-  navToggle.addEventListener("click", () => {
-    navMenu.classList.add("show-menu");
-  });
+function showMenu(open) {
+  navToggle.setAttribute("aria-expanded", open);
+  navMenu.classList.toggle("visible", open);
 }
-
-/*===== MENU HIDDEN =====*/
-/* Validate if constant exists */
-if (navClose) {
-  navClose.addEventListener("click", () => {
-    navMenu.classList.remove("show-menu");
-  });
-}
-
-const navLink = document.querySelectorAll(".nav-link");
-
-function linkAction() {
-  const navMenu = document.getElementById("nav-menu");
-  // When we click on each nav__link, we remove the show-menu class
-  navMenu.classList.remove("show-menu");
-}
-navLink.forEach((n) => n.addEventListener("click", linkAction));
+navToggle.addEventListener("click", () =>
+  showMenu(!navMenu.classList.contains("visible")),
+);
+document.addEventListener("click", (event) => {
+  if (!navToggle.contains(event.target)) showMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") showMenu(false);
+});
 
 /*=============== SHOW SCROLL UP ===============*/
-function scrollUp() {
-  const scrollUp = document.getElementById("scroll-up");
-  // When the scroll is higher than 350 viewport height, add the show-scroll class to the a tag with the scroll-top class
-  if (this.scrollY >= 350) scrollUp.classList.add("show-scroll");
-  else scrollUp.classList.remove("show-scroll");
-}
-window.addEventListener("scroll", scrollUp);
+const scrollUp = document.getElementById("scroll-up");
+window.addEventListener(
+  "scroll",
+  () => {
+    scrollUp.hidden = window.scrollY < 550;
+  },
+  { passive: true },
+);
 
-const nav = document.getElementById("header");
-let lastScrollY = window.scrollY;
-
-window.addEventListener("scroll", () => {
-  if (lastScrollY < window.scrollY) {
-    nav.classList.add("animate");
-  } else {
-    nav.classList.remove("animate");
-  }
-
-  lastScrollY = window.scrollY;
+/*=============== CONTACT & IMAGE POPUPS ===============*/
+document.querySelectorAll("[data-open]").forEach((button) => {
+  button.addEventListener("click", () =>
+    document.getElementById(button.dataset.open).showModal(),
+  );
+});
+document.querySelectorAll("dialog").forEach((dialog) => {
+  dialog.querySelector(".x").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (
+      event.clientX < bounds.left ||
+      event.clientX > bounds.right ||
+      event.clientY < bounds.top ||
+      event.clientY > bounds.bottom
+    )
+      dialog.close();
+  });
 });
 
-const sr = ScrollReveal({
-  origin: "top",
-  distance: "60px",
-  duration: 1300,
-  delay: 70,
-  //reset: true
-});
-sr.reveal(".title");
-sr.reveal(".mandela");
-sr.reveal(".covid-content");
-sr.reveal(".card", { delay: 200 });
-sr.reveal(".calendar");
-sr.reveal(".dates-rec");
-sr.reveal(".laxmi");
-sr.reveal(".about-title-text", { delay: 200 });
-sr.reveal(".pandit");
-sr.reveal(".priest-text", { delay: 200 });
-sr.reveal(".service-content", { delay: 200 });
-sr.reveal(".connect-right-content");
-sr.reveal(".social", { delay: 100 });
-sr.reveal(".cal-download-buttons");
-// sr.reveal(".month-rec");
-sr.reveal(".booking-items");
-
-/*=============== SEARCH BAR ===============*/
-
-function search() {
-  var input,
-    filter,
-    dates,
-    date,
-    i,
-    txtValue,
-    months,
-    monthDates,
-    hasVisibleDate;
-  input = document.getElementById("searchInput");
-  filter = input.value.toUpperCase().trim();
-  dates = document.querySelectorAll(".month-rec .dates p");
-
-  for (i = 0; i < dates.length; i++) {
-    date = dates[i];
-    txtValue = date.textContent || date.innerText;
-    if (txtValue.toUpperCase().indexOf(filter) > -1) {
-      date.style.display = "";
-    } else {
-      date.style.display = "none";
-    }
-  }
-
-  months = document.querySelectorAll(".month-rec");
-  for (i = 0; i < months.length; i++) {
-    monthDates = months[i].querySelectorAll(".dates p");
-    hasVisibleDate = Array.from(monthDates).some(
-      (monthDate) => monthDate.style.display !== "none",
-    );
-    months[i].style.display = hasVisibleDate ? "" : "none";
-  }
-}
-
-/*=============== SUNDAY KIRTAN ===============*/
-let autoDate = false;
-const eventDate = document.getElementById("eventDate");
-
-if (autoDate) {
-  var sundayDate = new Date();
-  // console.log((7 - sundayDate.getDay()) % 7);
-  var months = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
-  ];
-
-  if (sundayDate.getDay() % 6 === 0) {
-    console.log(
-      "Wanna help out with this site? Feel free to start a PR on https://github.com/ishubham326/Shri-Maha-Laxmi-Website",
-    );
-    eventDate.innerHTML = `${
-      months[sundayDate.getMonth()]
-    } ${sundayDate.getUTCDate()}`;
-  } else {
-    sundayDate.setDate(
-      sundayDate.getDate() + ((7 - sundayDate.getDay()) % 7 || 7),
-    );
-    eventDate.innerHTML = `${
-      months[sundayDate.getMonth()]
-    } ${sundayDate.getDate()}`;
-  }
-}
-// Card Image
-
-const cardImage = document.getElementById("cardImage");
-var today = new Date().toLocaleString("en-us", { weekday: "long" });
-
-if (cardImage) {
-  switch (today.toLowerCase()) {
-    case "saturday":
-    case "sunday":
-    case "monday":
-      cardImage.style.backgroundImage = 'url("/Desktop/events/shiv2.webp")';
-      break;
-    case "tuesday":
-    case "wednesday":
-    case "thursday":
-    case "friday":
-      cardImage.style.backgroundImage = 'url("/Desktop/events/laxmi.jpg")';
-      break;
-    default:
-      cardImage.style.backgroundImage = 'url("/Desktop/events/sunday.png")';
-  }
-}
-
-// Image Gallery
-const imageGallery = document.getElementById("imageGallery");
-let imgs = [
-  "radhaKrishn.jpg",
-  "laxmi.jpg",
-  "shivParvati.jpg",
-  "ganesh.jpg",
-  "shivling.jpg",
-  "hanuman.jpg",
-  "durga.jpg",
-  "kargan.jpg",
-  "laxmiNarayan.jpg",
-  "gopal.jpg",
-  "narayanlaxmi.jpg",
-  "nav.jpg",
-  "shani.jpg",
-  "ramDarbar.jpg",
-  "sai.jpg",
-  "saraswati.jpg",
-  "shiv2.jpg",
-  "surya.jpg",
-  "balak.jpg",
-  "left1.jpg",
-  "right1.jpg",
-  "left.jpg",
-  "right.jpg",
-];
-if (imageGallery) {
-  for (i = 0; i < imgs.length; i++) {
-    imageGallery.innerHTML +=
-      "<img src='/Desktop/murtis/" +
-      imgs[i] +
-      "' class='images' loading='lazy' draggable='false'/>";
-  }
+// Both photo viewers use these controls, including swipe on mobile.
+function setupPhotoControls(parent, image, changePhoto) {
+  parent
+    .querySelector(".prev")
+    .addEventListener("click", () => changePhoto(-1));
+  parent.querySelector(".next").addEventListener("click", () => changePhoto(1));
+  parent.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowLeft") changePhoto(-1);
+    if (event.key === "ArrowRight") changePhoto(1);
+  });
+  let start;
+  image.addEventListener(
+    "touchstart",
+    (event) => {
+      start = event.touches.length === 1 ? event.touches[0] : null;
+    },
+    { passive: true },
+  );
+  image.addEventListener(
+    "touchend",
+    (event) => {
+      if (!start || event.touches.length) return;
+      const dx = event.changedTouches[0].clientX - start.clientX;
+      const dy = event.changedTouches[0].clientY - start.clientY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+        if (event.cancelable) event.preventDefault();
+        changePhoto(dx < 0 ? 1 : -1);
+      }
+      start = null;
+    },
+    { passive: false },
+  );
 }

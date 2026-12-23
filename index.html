@@ -19,365 +19,302 @@
     <meta name="robots" content="index, follow" />
     <link rel="icon" href="/Desktop/Lotus-new.svg" />
     <link rel="apple-touch-icon" href="/Desktop/Lotus-new.svg" />
-    <link rel="stylesheet" href="/styles/styles.css" />
+    <meta name="theme-color" content="#530595" />
+    <link rel="stylesheet" href="/styles/mandir.css" />
 
-    <!-- FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto+Mono&family=Open+Sans:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- ICONS -->
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/boxicons@latest/css/boxicons.min.css"
-    />
-
-    <!-- MAIL CHIMP -->
-    <!-- <script id="mcjs">
-      !(function (c, h, i, m, p) {
-        (m = c.createElement(h)),
-          (p = c.getElementsByTagName(h)[0]),
-          (m.async = 1),
-          (m.src = i),
-          p.parentNode.insertBefore(m, p);
-      })(
-        document,
-        "script",
-        "https://chimpstatic.com/mcjs-connected/js/users/31c5e5cf904140fdc9942dcb7/3bed5e00a6724536ab9d8e465.js"
-      );
-    </script> -->
-    <script src="/scrollreveal.min.js"></script>
+    <script src="/main.js" defer></script>
+    <script src="/events.js" defer></script>
+    <script src="/home.js" defer></script>
+    <link rel="stylesheet" href="/motion/motion.css" />
+    <script src="/motion/motion.js" defer></script>
   </head>
   <body>
-    <header class="header" id="header">
-      <nav class="nav container">
-        <a href="/" class="nav-logo">
-          <img src="/Desktop/Lotus-new.svg" alt="" class="nav-logo-img" />
-          Shri Maha Laxmi<span>Hindu Heritage Society</span>
-        </a>
-        <div class="nav-menu" id="nav-menu">
-          <ul class="nav-list">
-            <li class="nav-item">
-              <a href="#event" class="nav-link">Event</a>
-            </li>
-            <li class="nav-item">
-              <a href="#calendar" class="nav-link">Calendar</a>
-            </li>
-            <li class="nav-item">
-              <a href="#about-us" class="nav-link">About Us</a>
-            </li>
-            <li class="nav-item">
-              <a href="#priest" class="nav-link">Priest</a>
-            </li>
-            <li class="nav-item">
-              <a href="#services" class="nav-link">Services</a>
-            </li>
-            <li class="nav-item">
-              <a href="#connect" class="nav-link">Connect</a>
-            </li>
-          </ul>
-
-          <div class="nav-close" id="nav-close">
-            <i class="bx bx-x"></i>
-          </div>
-        </div>
-        <div class="nav-toggle" id="nav-toggle">
-          <i class="bx bx-menu"></i>
-        </div>
-      </nav>
+    <header id="header">
+      <a href="/">Shri Maha Laxmi Hindu Heritage Society</a>
     </header>
-
     <main>
-      <!-- <section id="covid">
-        <div class="title">
-          <h1>Covid Updates</h1>
-          <img src="/Desktop/Line 2.svg" alt="" />
-          <img src="/Desktop/Line 1.svg" alt="" />
+      <!-- Welcome -->
+      <section class="hero">
+        <div class="art">
+          <img
+            src="/Desktop/laxmi3.png"
+            alt="Shri Maha Laxmi Maa at the Stoney Creek mandir"
+            fetchpriority="high"
+          />
         </div>
-        <div class="covid-content">
-          <p>
-            <strong>We are open!</strong><br />
-            We ask that you wear a mask while visiting, practice social
-            distancing and sanitize your hands upon arrival with the sanitizer
-            located outside. We appreciate your support throughout these testing
-            times and we hope to see a future without Covid soon. Hare Krishna!
-          </p>
-        </div>
-      </section> -->
-      <section class="event" id="event">
-        <img
-          src="/Desktop/Mandela-purple.png"
-          alt=""
-          class="mandela"
-          id="mandela-1"
-        />
-        <img
-          src="/Desktop/Mandela-mango.png"
-          alt=""
-          class="mandela"
-          id="mandela-2"
-        />
-        <div class="title">
-          <h1>Latest Update</h1>
-          <img src="/Desktop/Line 2.svg" alt="" />
-          <img src="/Desktop/Line 1.svg" alt="" />
-        </div>
-        <div class="event-cards">
-          <div class="image-card-event">
-            <img
-              src="/Desktop/past-events/2027/new-year-2027.png"
-              alt="2027 Mata Ki Chowki"
-              loading="lazy"
-            />
+        <div class="container">
+          <div class="location">
+            <span class="rule"></span>Stoney Creek, Ontario<span
+              class="rule flip"
+            ></span>
+          </div>
+          <h1>Shri Maha Laxmi <em>Mandir</em></h1>
+          <div class="hours">
+            <span
+              ><svg><use href="/Desktop/icons.svg#clock" /></svg>Open daily
+              <b>8 AM – 8 PM</b></span
+            ><i></i
+            ><span
+              ><svg><use href="/Desktop/icons.svg#diya" /></svg>Aarti
+              <b>7 PM</b></span
+            >
+          </div>
+          <div class="actions">
+            <a
+              class="button-links primary"
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=370+Highway+8+Stoney+Creek+ON+L8G+1E9"
+              target="_blank"
+              rel="noopener"
+              ><svg><use href="/Desktop/icons.svg#map" /></svg>Get directions</a
+            ><a class="button-links outline" href="#event"
+              ><svg><use href="/Desktop/icons.svg#cal" /></svg>Upcoming
+              events</a
+            >
           </div>
         </div>
       </section>
-
-      <!-- IMPORTANT DATES -->
-      <section id="calendar" class="calendar">
-        <div class="title">
-          <h1>Monthly Calendar</h1>
-          <img src="Desktop/Line 2.svg" alt="" />
-          <img src="Desktop/Line 1.svg" alt="" />
+      <!-- Upcoming Event & Calendar -->
+      <div class="invites">
+        <div class="petals" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
         </div>
-        <div class="dates-rec container">
-          <div class="dates-events">
-            <h2>January</h2>
-            <div class="dates">
-              <p>02............Saphala Ekadashi</p>
-              <p>13.......................Lohri</p>
-              <p>14.............Makar Sankranti</p>
-              <p>14......................Pongal</p>
-              <p>18............Putrada Ekadashi</p>
-              <p>21...........Satyanarayan Vrat</p>
+        <div class="container duo">
+          <section id="event">
+            <div class="heading">
+              <h2>Upcoming event</h2>
             </div>
-          </div>
-        </div>
-        <div class="a">
-          <a href="/2026-calendar.html" class="button-links"
-            ><i class="bx bxs-calendar"></i> 2026 Hindu Calendar</a
-          >
-        </div>
-        <div class="a">
-          <a href="/2027-calendar.html" class="button-links"
-            ><i class="bx bxs-calendar"></i> 2027 Hindu Calendar</a
-          >
-        </div>
-      </section>
-
-      <!-- ABOUT US -->
-      <section id="about-us">
-        <div class="about container">
-          <div class="about-title-text">
-            <div class="title">
-              <h1>About Us</h1>
-              <img src="Desktop/Line 2.svg" alt="" />
-              <img src="Desktop/Line 1.svg" alt="" />
+            <!-- Change the poster here. Optional calendar times live in home.js. -->
+            <button
+              class="poster"
+              data-open="invite"
+              aria-label="View full invitation"
+            >
+              <img
+                id="flyer"
+                src="/Desktop/past-events/2027/new-year-2027.png"
+                alt="New Year’s Mata Ki Chowki, January 1, 2027, 3 PM to 6 PM. Preeti bhoj will be served."
+              />
+            </button>
+            <div class="minor">
+              <a class="save" download
+                ><svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2v13M7 10l5 5 5-5M3 16v4q0 1 1 1h16q1 0 1-1v-4"
+                  /></svg
+                >Save poster</a
+              ><a class="secondary-link past" href="/past-events.html"
+                >Past events</a
+              >
             </div>
-
+          </section>
+          <section id="calendar" data-year="2027">
+            <div class="heading">
+              <h2>Hindu calendar</h2>
+            </div>
+            <div class="month">
+              <div class="month-head">
+                <button class="prev" aria-label="Previous month"></button
+                ><select id="picker" aria-label="Calendar month"></select
+                ><button class="next" aria-label="Next month"></button>
+              </div>
+              <div id="dates" aria-live="polite"></div>
+            </div>
+            <div class="minor">
+              <a class="secondary-link" href="/2027-calendar.html"
+                >Full 2027 calendar</a
+              ><a class="secondary-link" href="/2026-calendar.html"
+                >2026 calendar</a
+              >
+            </div>
+            <div class="updates" id="connect">
+              <h3>Stay Connected</h3>
+              <p>
+                Get invitations on WhatsApp or follow us on Instagram to stay up
+                to date on upcoming events, recaps, and more.
+              </p>
+              <div class="social-links">
+                <a
+                  class="button-links purple"
+                  href="https://chat.whatsapp.com/EEKx87cZnecJ22CCb3NQo1"
+                  ><svg aria-hidden="true">
+                    <use href="/Desktop/icons.svg#chat" /></svg
+                  >Join WhatsApp</a
+                >
+                <a
+                  class="button-links instagram"
+                  href="https://www.instagram.com/shrimahalaxmihhs/"
+                  ><svg aria-hidden="true">
+                    <use href="/Desktop/icons.svg#instagram" /></svg
+                  >Follow on Instagram</a
+                >
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+      <!-- About Us & Gallery -->
+      <section id="about-us" class="about">
+        <div class="container story">
+          <div class="intro">
+            <div class="heading">
+              <h2>About Us</h2>
+            </div>
             <p>
               The Maha Laxmi murti located in this temple is one of the most
               rare murtis around the world and currently the only one in Canada.
               The goddess herself is posed in a seating position measuring up to
-              5.1 feet tall. Her right hand with which she blesses, another with
-              which she showers one with wealth while the remaining two hands
-              contain a lotus flower each, which along with the elephant
-              residing in her feet, represent prosperity. The Hindu shastras
-              state that if one visits a murti such as this for 40 consecutive
-              Fridays, he or she will not only flourish financially but also
-              gain success exponentially.
+              5.1 feet tall.
             </p>
-            <a href="/gallery.html" class="button-links"
-              ><i class="bx bxs-image"></i> Image Gallery</a
+            <p>
+              Her right hand with which she blesses, another with which she
+              showers one with wealth while the remaining two hands contain a
+              lotus flower each, which along with the elephant residing in her
+              feet, represent prosperity.
+            </p>
+            <p>
+              The Hindu shastras state that if one visits a murti such as this
+              for 40 consecutive Fridays, he or she will not only flourish
+              financially but also gain success exponentially.
+            </p>
+            <a class="secondary-link" href="/gallery.html"
+              >View the full gallery</a
             >
           </div>
-          <img class="laxmi" src="/Desktop/laxmi-2.png" alt="" />
+          <div class="album" role="region" aria-label="Photos from our mandir">
+            <button class="stack" aria-label="Enlarge photo" data-open="photo">
+              <img
+                class="back-left"
+                alt=""
+                loading="lazy"
+                draggable="false"
+              /><img
+                class="back-right"
+                alt=""
+                loading="lazy"
+                draggable="false"
+              /><img class="front" alt="" draggable="false" />
+            </button>
+            <div class="slide-nav">
+              <button class="prev" aria-label="Previous photo"></button>
+              <div>
+                <strong aria-live="polite"></strong>
+                <div class="dots" aria-hidden="true"></div>
+              </div>
+              <button class="next" aria-label="Next photo"></button>
+            </div>
+          </div>
         </div>
       </section>
-
-      <!-- PANDIT JI -->
-      <section id="priest">
-        <div class="title pandit-title-mobile">
-          <h1>Pandit Ji</h1>
-          <img src="Desktop/Line 2.svg" alt="" />
-          <img src="Desktop/Line 1.svg" alt="" />
+      <!-- Pandit Ji -->
+      <div class="founder">
+        <div class="petals" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
         </div>
-        <img
-          src="/Desktop/Mandela-purple.png"
-          alt=""
-          class="mandela"
-          id="mandela-4"
-        />
-
-        <div class="priest-content container">
-          <img src="/Desktop/acharayshukla1.jpg" alt="" class="pandit" />
-
-          <div class="priest-text">
-            <div class="title pandit-title-desktop">
-              <h1>Pandit Ji</h1>
-              <img src="Desktop/Line 2.svg" alt="" />
-              <img src="Desktop/Line 1.svg" alt="" />
-            </div>
+        <section id="priest" class="container profile">
+          <div class="portrait">
+            <img
+              loading="lazy"
+              src="/Desktop/acharayshukla1.jpg"
+              alt="Acharya Maheshwari Parsad Shukla"
+            />
+          </div>
+          <div>
+            <h2>Acharya Maheshwari Parsad Shukla</h2>
             <p>
               Acharya Maheshwari Parsad Shukla founded the society and is the
               head priest at SML. He has a combined 30 years of experience as a
-              katha vachak, astrologer, and hindu priest. He has been a priest
-              and a registered marriage officiant in Canada since 2006. <br />
-              Contact for marriage, marriage certificate, pooja, havan,
-              satya-narayan katha, greh pravesh, chowki and more.
+              katha vachak, astrologer, and Hindu priest.
             </p>
-            <a href="tel:+19055316985" class="button-links"
-              ><i class="bx bxs-phone"></i> Call Now</a
+            <p>
+              He has been a priest and a registered marriage officiant in Canada
+              since 2006.
+            </p>
+            <p>
+              Contact for marriage, marriage certificate, pooja, havan,
+              Satya-Narayan katha, greh pravesh, chowki and more.
+            </p>
+            <a class="button-links purple" href="tel:+19055316985"
+              ><svg><use href="/Desktop/icons.svg#phone" /></svg>Call Pandit Ji
+              · 905-531-6985</a
             >
           </div>
-        </div>
-      </section>
-
-      <section id="services">
-        <div class="title">
-          <h1>Services</h1>
-          <img src="/Desktop/Line 2.svg" alt="" />
-          <img src="/Desktop/Line 1.svg" alt="" />
-        </div>
-        <div class="service-content">
-          <p>
-            We offer services such as Marriage, Ghar Pravesh Pooja, Satya
-            Narayan Katha, Naam Sanskar, Chowki, Gandmool, Antim Sanskar, Havan
-            and more! <br />
-            <strong
-              >We also offer the temple hall and downstairs dining hall for
-              personal events!</strong
-            >
-          </p>
-          <a href="/booking-prices.html" class="button-links"
-            ><i class="bx bxs-purchase-tag"></i> Hall Booking Prices</a
-          >
-        </div>
-      </section>
-      <!-- CONNECT WITH US -->
-      <section id="connect">
-        <div class="title">
-          <h1>Connect With Us</h1>
-          <img src="/Desktop/Line 2.svg" alt="" />
-          <img src="/Desktop/Line 1.svg" alt="" />
-        </div>
-        <div class="connect-everything container">
-          <div id="iphone">
-            <img src="/Desktop/iphoneNew.png" alt="iphone" />
+        </section>
+      </div>
+      <!-- Services -->
+      <section class="services" id="services">
+        <div class="container">
+          <div class="heading">
+            <h2>Services</h2>
           </div>
-          <div class="connect-right-content">
-            <img
-              src="/Desktop/Mandela-mango.png"
-              alt=""
-              class="mandela"
-              id="mandela-5"
-            />
-
-            <div class="social">
-              <div id="bubble">
-                <div id="msg"><h6>Tap here to join our community! 😊</h6></div>
-                <div id="square"></div>
-                <div id="badge"></div>
-              </div>
-              <a
-                href="https://chat.whatsapp.com/EEKx87cZnecJ22CCb3NQo1"
-                target="_blank"
-                rel="noopener noreferrer"
-                ><img src="/Desktop/iconmonstr-whatsapp-1.svg" alt="Whatsapp"
-              /></a>
+          <div class="service-list">
+            <article>
+              <svg><use href="/Desktop/icons.svg#diya" /></svg>
+              <h3>Pooja, katha &amp; havan</h3>
               <p>
-                Join our community list for event updates on WhatsApp!<br />
-                <strong
-                  ><a
-                    href="https://chat.whatsapp.com/EEKx87cZnecJ22CCb3NQo1"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Click here to join!
-                  </a></strong
-                ><br />
-                <br />
-                <strong
-                  ><a href="tel:+19055180514"
-                    >905-518-0514 - Mamta Rani
-                  </a></strong
-                ><br />
-                <strong
-                  ><a href="tel:+19055316985">
-                    905-531-6985 - Acharya Shukla</a
-                  ></strong
-                >
+                Satyanarayan Katha, Mata Ki Chowki, Griha Pravesh, Gandmool
+                pooja and havan.
               </p>
-            </div>
-            <div class="social">
-              <a
-                href="https://www.instagram.com/shrimahalaxmihhs/"
-                target="_blank"
-                ><img src="/Desktop/insta.png" alt="Instagram"
-              /></a>
+              <a class="secondary-link" href="tel:+19055316985"
+                >Call to arrange a pooja</a
+              >
+            </article>
+            <article>
+              <svg viewBox="0 0 24 24">
+                <circle cx="8" cy="14" r="6" />
+                <circle cx="16" cy="14" r="6" />
+                <path d="M12 6V2M7 5 5 3M17 5l2-2" />
+              </svg>
+              <h3>Family ceremonies</h3>
               <p>
-                Follow our
-                <a
-                  href="https://www.instagram.com/shrimahalaxmihhs/"
-                  target="_blank"
-                  >Instagram</a
-                >
-                page to get event updates, as well as photos, and some extra
-                content related to the temple.
+                Hindu weddings, marriage certificates, Naam Sanskar and Antim
+                Sanskar.
               </p>
-            </div>
-            <div class="social">
-              <a href="https://www.fb.com/stoneycreektemple/" target="_blank"
-                ><img src="/Desktop/iconmonstr-facebook-4.svg" alt="Facebook"
-              /></a>
+              <a class="secondary-link" href="tel:+19055316985"
+                >Call about a ceremony</a
+              >
+            </article>
+            <article>
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M2 21h20M4 21V11h16v10m-11 0v-5a3 3 0 1 1 6 0v5M2 11l10-7 10 7M12 4V1h4"
+                />
+              </svg>
+              <h3>Hall bookings</h3>
               <p>
-                Like our
-                <a href="https://www.fb.com/stoneycreektemple/" target="_blank"
-                  >Facebook</a
-                >
-                page to get event updates, as well as photos, and some extra
-                content related to the temple.
+                Reserve the main mandir hall and downstairs dining hall. Priest
+                fees are separate.
               </p>
-            </div>
-            <a href="/past-events.html" class="button-links"
-              >Past Event Invites</a
-            >
+              <a class="secondary-link" href="/booking-prices.html"
+                >View hall booking prices</a
+              >
+            </article>
           </div>
         </div>
       </section>
     </main>
-    <a href="#" class="scrollup" id="scroll-up"
-      ><i class="bx bx-chevron-up"></i
-    ></a>
-    <footer>
-      <div class="footer container">
-        <ul class="footer-list">
-          <li class="footer-item">
-            <a href="tel:+19055316985" class="footer-link"
-              ><i class="bx bxs-phone"></i> 905-531-6985 - Acharya Shukla</a
-            >
-          </li>
-          <li class="footer-item">
-            <a href="https://goo.gl/maps/CMY5nqvBB1fF7ebEA" class="footer-link"
-              ><i class="bx bxs-building-house"></i> 370 Highway 8, Stoney
-              Creek, ON L8G1E9</a
-            >
-          </li>
-          <li class="footer-item">
-            <a href="" class="footer-link"
-              ><i class="bx bxs-time"></i> Open Everyday: 8am - 8pm</a
-            >
-          </li>
-        </ul>
-
-        <a href="/" class="footer-logo">
-          <img src="/Desktop/Lotus-new.svg" alt="" class="nav-logo-img" />
-        </a>
+    <dialog id="invite" aria-label="Full invitation">
+      <button class="x" aria-label="Close">
+        <svg><use href="/Desktop/icons.svg#close" /></svg>
+      </button>
+      <img alt="" />
+      <div>
+        <a id="save" download>Save poster</a>
       </div>
+    </dialog>
+    <dialog id="photo" aria-label="Mandir gallery">
+      <button class="x" aria-label="Close">
+        <svg><use href="/Desktop/icons.svg#close" /></svg>
+      </button>
+      <img alt="" />
+      <div>
+        <button class="prev" aria-label="Previous photo"></button
+        ><strong aria-live="polite"></strong
+        ><button class="next" aria-label="Next photo"></button>
+      </div>
+    </dialog>
+
+    <footer>
+      <a href="tel:+19055316985">Acharya Shukla · 905-531-6985</a>
     </footer>
-    <!-- Custom JS -->
-    <script src="/main.js"></script>
   </body>
 </html>

@@ -16,62 +16,36 @@
     <meta property="og:image" content="/CARD23.png" />
     <meta name="robots" content="index, follow" />
     <link rel="icon" href="/Desktop/Lotus-new.svg" />
-    <link rel="stylesheet" href="/styles/styles.css" />
+    <meta name="theme-color" content="#530595" />
+    <link rel="stylesheet" href="/styles/mandir.css" />
 
-    <!-- FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto+Mono&family=Open+Sans:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- ICONS -->
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/boxicons@latest/css/boxicons.min.css"
-    />
-    <script src="/scrollreveal.min.js"></script>
+    <script src="/main.js" defer></script>
+    <script src="/gallery.js" defer></script>
+    <link rel="stylesheet" href="/motion/motion.css" />
+    <script src="/motion/motion.js" defer></script>
   </head>
   <body>
-    <header class="header" id="header">
-      <nav class="nav container">
-        <a href="/index.html" class="nav-logo">
-          <img src="/Desktop/Lotus-new.svg" alt="" class="nav-logo-img" />
-          Shri Maha Laxmi<span>Hindu Heritage Society</span>
-        </a>
-        <div class="nav-menu" id="nav-menu">
-          <ul class="nav-list">
-            <li class="nav-item">
-              <a href="./#event" class="nav-link">Event</a>
-            </li>
-            <li class="nav-item">
-              <a href="./#calendar" class="nav-link">Calendar</a>
-            </li>
-            <li class="nav-item">
-              <a href="./#about-us" class="nav-link">About Us</a>
-            </li>
-            <li class="nav-item">
-              <a href="./#priest" class="nav-link">Priest</a>
-            </li>
-            <li class="nav-item">
-              <a href="./#services" class="nav-link">Services</a>
-            </li>
-            <li class="nav-item">
-              <a href="./#connect" class="nav-link">Connect</a>
-            </li>
-          </ul>
-          <div class="nav-close" id="nav-close">
-            <i class="bx bx-x"></i>
-          </div>
-        </div>
-        <div class="nav-toggle" id="nav-toggle">
-          <i class="bx bx-menu"></i>
-        </div>
-      </nav>
+    <header id="header">
+      <a href="/">Shri Maha Laxmi Hindu Heritage Society</a>
     </header>
-
-    <main>
+    <div class="page-title">
+      <div class="location">
+        <span class="rule" aria-hidden="true"></span>Stoney Creek, Ontario<span
+          class="rule flip"
+          aria-hidden="true"
+        ></span>
+      </div>
+      <h1>Past events</h1>
+    </div>
+    <main class="container page-content archive">
+      <div class="archive-tools">
+        <p>Select a poster to see the full invitation.</p>
+        <label
+          >Jump to year<select id="archive-year">
+            <option value="">Year</option>
+          </select></label
+        >
+      </div>
       <section class="past-events-section">
         <h2 id="2027">2027</h2>
         <div class="past-events-grid">
@@ -338,14 +312,7 @@
           />
         </div>
       </section>
-      <section class="past-events-section">
-        <hr />
-        <br />
-        <p>
-          The following posters showcase past events held at Shri Maha Laxmi.
-          They are grouped by year, but not arranged in chronological order.
-        </p>
-      </section>
+
       <section class="past-events-section">
         <h2 id="2024">2024</h2>
         <div class="past-events-grid">
@@ -802,45 +769,20 @@
         </div>
       </section>
     </main>
-    <a href="#" class="scrollup" id="scroll-up"
-      ><i class="bx bx-chevron-up"></i
-    ></a>
-    <footer>
-      <div class="footer container">
-        <ul class="footer-list">
-          <li class="footer-item">
-            <a href="tel:+19055316985" class="footer-link"
-              ><i class="bx bxs-phone"></i> 905-531-6985 - Acharya Shukla</a
-            >
-          </li>
-          <li class="footer-item">
-            <a href="https://goo.gl/maps/CMY5nqvBB1fF7ebEA" class="footer-link"
-              ><i class="bx bxs-building-house"></i> 370 Highway 8, Stoney
-              Creek, ON L8G1E9</a
-            >
-          </li>
-          <li class="footer-item">
-            <a href="" class="footer-link"
-              ><i class="bx bxs-time"></i> Open Everyday: 8am - 8pm</a
-            >
-          </li>
-        </ul>
-        <a href="./" class="footer-logo">
-          <img src="/Desktop/Lotus-new.svg" alt="" class="nav-logo-img" />
-        </a>
+    <dialog id="photo" aria-label="Mandir gallery">
+      <button class="x" aria-label="Close">
+        <svg><use href="/Desktop/icons.svg#close" /></svg>
+      </button>
+      <img alt="" />
+      <div>
+        <button class="prev" aria-label="Previous photo"></button
+        ><strong aria-live="polite"></strong
+        ><button class="next" aria-label="Next photo"></button>
       </div>
+    </dialog>
+
+    <footer>
+      <a href="tel:+19055316985">Acharya Shukla · 905-531-6985</a>
     </footer>
-    <!-- Custom JS -->
-    <!-- Modal for image preview -->
-    <div id="image-modal" class="image-modal">
-      <span class="image-modal-close" id="image-modal-close">&times;</span>
-      <img
-        class="image-modal-content"
-        id="image-modal-img"
-        src=""
-        alt="Expanded event image"
-      />
-    </div>
-    <script src="/main.js"></script>
   </body>
 </html>

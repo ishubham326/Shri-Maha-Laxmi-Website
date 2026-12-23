@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -21,113 +21,54 @@
     <meta name="robots" content="index, follow" />
     <link rel="icon" href="/2026.jpg" />
     <link rel="apple-touch-icon" href="/2026.jpg" />
-    <link rel="stylesheet" href="/styles/styles.css" />
+    <meta name="theme-color" content="#530595" />
+    <link rel="stylesheet" href="/styles/mandir.css" />
 
-    <!-- FONTS -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Roboto+Mono&family=Open+Sans:wght@400;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- ICONS -->
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/boxicons@latest/css/boxicons.min.css"
-    />
-
-    <!-- SCROLL ANIMATION -->
-    <script src="/scrollreveal.min.js"></script>
+    <script src="/main.js" defer></script>
+    <script src="/events.js" defer></script>
+    <link rel="stylesheet" href="/motion/motion.css" />
+    <script src="/motion/motion.js" defer></script>
   </head>
-  <header class="header" id="header">
-    <nav class="nav container">
-      <a href="./" class="nav-logo">
-        <img src="/Desktop/Lotus-new.svg" alt="" class="nav-logo-img" />
-        Shri Maha Laxmi<span>Hindu Heritage Society</span>
-      </a>
-      <div class="nav-menu" id="nav-menu">
-        <ul class="nav-list">
-          <li class="nav-item">
-            <a href="./#event" class="nav-link">Event</a>
-          </li>
-          <li class="nav-item">
-            <a href="./#calendar" class="nav-link">Calendar</a>
-          </li>
-          <li class="nav-item">
-            <a href="./#about-us" class="nav-link">About Us</a>
-          </li>
-          <li class="nav-item">
-            <a href="./#priest" class="nav-link">Priest</a>
-          </li>
-          <li class="nav-item">
-            <a href="./#services" class="nav-link">Services</a>
-          </li>
-          <li class="nav-item">
-            <a href="./#connect" class="nav-link">Connect</a>
-          </li>
-        </ul>
-
-        <div class="nav-close" id="nav-close">
-          <i class="bx bx-x"></i>
-        </div>
-      </div>
-      <div class="nav-toggle" id="nav-toggle">
-        <i class="bx bx-menu"></i>
-      </div>
-    </nav>
-  </header>
   <body>
-    <section class="cal-download-buttons">
-      <h6>2026</h6>
-      <a
-        class="cal-button button-links"
-        href="Calendar Event Files/2026-min.jpg"
-        target="_blank"
-        ><i class="bx bx-download"></i> Save Calendar Image
-      </a>
-      <input
-        type="text"
-        id="searchInput"
-        onkeyup="search()"
-        placeholder="Search for an event..."
-      />
-    </section>
-    <section id="calendar-container"></section>
-
-    <a href="#" class="scroll-up"></a>
-    <br /><br />
-    <a href="#" class="scrollup" id="scroll-up"
-      ><i class="bx bx-up-arrow-alt"></i
-    ></a>
-    <footer>
-      <div class="footer container">
-        <ul class="footer-list">
-          <li class="footer-item">
-            <a href="tel:+19055316985" class="footer-link"
-              ><i class="bx bxs-phone"></i> 905-531-6985 - Acharya Shukla</a
-            >
-          </li>
-          <li class="footer-item">
-            <a href="https://goo.gl/maps/p344YmAEhVbjdgEJ8" class="footer-link"
-              ><i class="bx bxs-building-house"></i> 370 Highway 8, Stoney
-              Creek, ON L8G1E9</a
-            >
-          </li>
-          <li class="footer-item">
-            <a href="" class="footer-link"
-              ><i class="bx bxs-time"></i> Open Everyday: 8am - 8pm</a
-            >
-          </li>
-        </ul>
-
-        <a href="./" class="footer-logo">
-          <img src="/Desktop/Lotus-new.svg" alt="" class="nav-logo-img" />
-        </a>
+    <header id="header">
+      <a href="/">Shri Maha Laxmi Hindu Heritage Society</a>
+    </header>
+    <div class="page-title">
+      <div class="location">
+        <span class="rule" aria-hidden="true"></span>Stoney Creek, Ontario<span
+          class="rule flip"
+          aria-hidden="true"
+        ></span>
       </div>
+      <h1>2026 Hindu calendar</h1>
+    </div>
+    <div class="container annual-calendar">
+      <section class="cal-download-buttons">
+        <label class="search"
+          ><svg aria-hidden="true">
+            <use href="/Desktop/icons.svg#search" /></svg
+          ><input
+            type="search"
+            id="searchInput"
+            aria-label="Search for an event"
+            placeholder="Search for an event..."
+        /></label>
+        <label class="year-picker"
+          >Year<select id="calendar-year"></select
+        ></label>
+        <a
+          class="secondary-link"
+          href="Calendar Event Files/2026-min.jpg"
+          target="_blank"
+          rel="noopener"
+          >Download calendar image</a
+        >
+      </section>
+      <p id="calendar-status" role="status" hidden></p>
+    </div>
+    <main id="calendar-container" class="container" data-year="2026"></main>
+    <footer>
+      <a href="tel:+19055316985">Acharya Shukla · 905-531-6985</a>
     </footer>
   </body>
-
-  <script src="main.js"></script>
-  <script src="events.js"></script>
 </html>
