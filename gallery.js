@@ -30,9 +30,10 @@ if (imageGallery) {
   imgs.forEach(([file, name]) => {
     const button = document.createElement("button");
     const image = document.createElement("img");
-    image.src = "/Desktop/murtis/" + file;
+    image.dataset.full = "/Desktop/murtis/" + file;
     image.alt = name;
     image.loading = "lazy";
+    image.src = "/Desktop/murtis/preview/" + file;
     button.append(image);
     imageGallery.append(button);
   });
@@ -67,7 +68,7 @@ let currentPhoto = 0;
 function changePhoto(step) {
   currentPhoto = (currentPhoto + step + buttons.length) % buttons.length;
   const original = buttons[currentPhoto].querySelector("img");
-  viewerImage.src = original.src;
+  viewerImage.src = original.dataset.full || original.src;
   viewerImage.alt = original.alt;
   viewer.querySelector("strong").textContent = original.alt;
 }

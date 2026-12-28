@@ -83,7 +83,7 @@
             <div class="heading">
               <h2>Upcoming event</h2>
             </div>
-            <!-- Change the poster here. Optional calendar times live in home.js. -->
+            <!-- Update the poster preview and data-full together. Optional calendar times live in home.js. -->
             <button
               class="poster"
               data-open="invite"
@@ -91,7 +91,11 @@
             >
               <img
                 id="flyer"
-                src="/Desktop/past-events/2027/new-year-2027.png"
+                src="/Desktop/past-events/2027/new-year-2027.jpg"
+                data-full="/Desktop/past-events/2027/new-year-2027.png"
+                width="768"
+                height="1024"
+                loading="lazy"
                 alt="New Year’s Mata Ki Chowki, January 1, 2027, 3 PM to 6 PM. Preeti bhoj will be served."
               />
             </button>
@@ -194,7 +198,7 @@
                 alt=""
                 loading="lazy"
                 draggable="false"
-              /><img class="front" alt="" draggable="false" />
+              /><img class="front" loading="lazy" alt="" draggable="false" />
             </button>
             <div class="slide-nav">
               <button class="prev" aria-label="Previous photo"></button>
