@@ -55,6 +55,45 @@ document.querySelector("footer").innerHTML = `
     </div>
   </div>`;
 
+const donationAnchor = document.getElementById("about-us") || document.querySelector("footer");
+donationAnchor.insertAdjacentHTML("beforebegin", `
+  <section id="donate" aria-labelledby="donate-title">
+    <div class="container">
+      <h2 id="donate-title">Support the Mandir</h2>
+      <div>
+        Send donations to
+        <a href="mailto:donate@laxmimandir.com">donate@laxmimandir.com</a>
+      </div>
+      <button class="button-links purple" type="button" aria-live="polite">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <rect x="8" y="8" width="13" height="13" rx="2"/>
+          <path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>
+        </svg>
+        <span>Copy email</span>
+      </button>
+    </div>
+  </section>`);
+
+const copyDonationEmail = document.querySelector("#donate button");
+const donationEmail = document.querySelector("#donate a");
+let copyFeedbackTimer;
+copyDonationEmail.addEventListener("click", async () => {
+  const label = copyDonationEmail.querySelector("span");
+  try {
+    await navigator.clipboard.writeText(donationEmail.textContent);
+    label.textContent = "Copied!";
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(donationEmail);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    label.textContent = "Select and copy";
+  }
+  clearTimeout(copyFeedbackTimer);
+  copyFeedbackTimer = setTimeout(() => (label.textContent = "Copy email"), 2500);
+});
+
 document.body.insertAdjacentHTML(
   "beforeend",
   `

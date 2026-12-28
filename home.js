@@ -1,17 +1,86 @@
-/*=============== UPCOMING EVENT ===============*/
-const flyer = document.getElementById("flyer");
-const enlargedPoster = document.querySelector("#invite img");
-const fullPoster = flyer.dataset.full || flyer.src;
-document.querySelector(".poster").addEventListener("click", () => {
-  enlargedPoster.src = fullPoster;
-});
-enlargedPoster.alt = flyer.alt;
-document
-  .querySelector(".poster")
-  .setAttribute("aria-label", "Enlarge poster · " + flyer.alt);
-document
-  .querySelectorAll("[data-poster-link]")
-  .forEach((link) => (link.href = fullPoster));
+/*=============== UPCOMING EVENTS ===============*/
+// Each poster uses a .jpg preview and a .png original in Desktop/past-events.
+// Show invitations through the end of their expiry date in Toronto.
+const upcomingEvents = [
+  {
+    poster: "2027/new-year-2027",
+    alt: "New Year’s Mata Ki Chowki, January 1, 2027, 3 PM to 6 PM. Preeti bhoj will be served.",
+    expires: "2027-01-01",
+  },
+  {
+    poster: "weeklyshiv2027",
+    alt: "Shiv Abhishek every Monday, 6 PM to 7 PM, followed by evening aarti.",
+    expires: "2027-12-31",
+  },
+];
+
+function setupInvitations() {
+  const today = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "America/Toronto",
+  }).format(new Date());
+  const active = upcomingEvents.filter((event) => event.expires >= today);
+  if (!active.length) {
+    document.getElementById("no-events").hidden = false;
+    return;
+  }
+
+  const section = document.getElementById("event");
+  const poster = section.querySelector(".poster");
+  const back = section.querySelector(".poster-back");
+  const flyer = poster.querySelector("img");
+  const invite = document.getElementById("invite");
+  const enlarged = invite.querySelector("img");
+  const links = document.querySelectorAll("[data-poster-link]");
+  const dots = section.querySelector(".dots");
+  let index = 0;
+
+  function showPoster(step) {
+    index = (index + step + active.length) % active.length;
+    const { poster: file, alt } = active[index];
+    const path = "/Desktop/past-events/" + file;
+    flyer.src = path + ".jpg";
+    flyer.alt = alt;
+    if (active.length > 1) {
+      const next = active[(index + 1) % active.length];
+      back.querySelector("img").src = "/Desktop/past-events/" + next.poster + ".jpg";
+    }
+    poster.setAttribute("aria-label", "Enlarge poster · " + alt);
+    links.forEach((link) => {
+      link.href = path + ".png";
+      link.hidden = false;
+    });
+    dots.querySelectorAll("i").forEach((dot, i) => {
+      dot.classList.toggle("active", i === index);
+    });
+  }
+
+  poster.hidden = false;
+  poster.addEventListener("click", () => {
+    enlarged.src = links[0].href;
+    enlarged.alt = flyer.alt;
+  });
+  dots.innerHTML = "<i></i>".repeat(active.length);
+  showPoster(0);
+  if (active.length === 1) return;
+
+  section.querySelector(".slide-nav").hidden = false;
+  back.hidden = false;
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const timer = setInterval(() => {
+    if (!reducedMotion.matches && !document.hidden && !invite.open &&
+        !section.matches(":hover, :focus-within")) {
+      showPoster(1);
+    }
+  }, 7000);
+
+  function navigate(step) {
+    clearInterval(timer);
+    showPoster(step);
+  }
+  back.addEventListener("click", () => navigate(1));
+  setupPhotoControls(section, poster, navigate);
+}
+setupInvitations();
 
 /*=============== ABOUT US PHOTO STACK ===============*/
 const photos = [
@@ -38,10 +107,11 @@ function loadFullPhoto() {
 stack.addEventListener("click", loadFullPhoto);
 function changePhoto(step) {
   currentPhoto = (currentPhoto + step + photos.length) % photos.length;
-  const name = photos[currentPhoto][1];
+  const [file, name] = photos[currentPhoto];
   album.querySelector(".back-left").src = previewPath(currentPhoto - 1);
   album.querySelector(".back-right").src = previewPath(currentPhoto + 1);
-  album.querySelector(".front").src = previewPath(currentPhoto);
+  album.querySelector(".front").src =
+    file === "laxmi.jpg" ? "/Desktop/murtis/" + file : previewPath(currentPhoto);
   if (viewer.open) loadFullPhoto();
   album.querySelector(".front").alt = viewer.querySelector("img").alt = name;
   stack.setAttribute("aria-label", "Enlarge photo of " + name);

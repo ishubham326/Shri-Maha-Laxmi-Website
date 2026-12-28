@@ -495,6 +495,60 @@ select {
   width: 100%;
   height: auto;
 }
+.poster-stack {
+  position: relative;
+}
+
+.poster-back {
+  position: absolute;
+  inset: 0 3% 0 auto;
+  height: 100%;
+  width: 92%;
+  transform: rotate(4deg);
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px -6px #38046366;
+  cursor: pointer;
+}
+
+.poster-back img {
+  filter: blur(1.5px);
+  transform: scale(1.04);
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster-back:not([hidden]) + .poster {
+  width: 92%;
+}
+
+#event .poster {
+  position: relative;
+  touch-action: pan-y pinch-zoom;
+}
+
+#event .slide-nav {
+  margin-top: 16px;
+  gap: 12px;
+}
+
+#event .slide-nav button {
+  color: #380463;
+}
+
+#event .dots {
+  margin: 0;
+}
+
+#event .dots i {
+  background: #d9c5e8;
+}
+
+#event .dots i.active {
+  background: #530595;
+}
+
 #event {
   position: relative;
 }
@@ -1869,5 +1923,43 @@ body {
   .booking .packages > div {
     display: grid;
     grid-template-rows: 1fr auto;
+  }
+}
+
+#donate {
+  background: linear-gradient(105deg, #fff5d6, #ffeec0 60%, #fff6de);
+  border-block: 1px solid #f2d990;
+  color: #380463;
+}
+
+#donate .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: min(86%, 1120px);
+  padding-block: 36px;
+}
+
+#donate a {
+  display: block;
+  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+#donate a:hover {
+  text-decoration: underline;
+}
+
+#donate button {
+  min-width: 168px;
+}
+
+@media (max-width: 960px) {
+  #donate .container {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
   }
 }

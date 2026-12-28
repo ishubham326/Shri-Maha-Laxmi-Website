@@ -81,26 +81,24 @@
         <div class="container duo">
           <section id="event">
             <div class="heading">
-              <h2>Upcoming event</h2>
+              <h2>Upcoming events</h2>
             </div>
-            <!-- Update the poster preview and data-full together. Optional calendar times live in home.js. -->
-            <button
-              class="poster"
-              data-open="invite"
-              aria-label="View full invitation"
-            >
-              <img
-                id="flyer"
-                src="/Desktop/past-events/2027/new-year-2027.jpg"
-                data-full="/Desktop/past-events/2027/new-year-2027.png"
-                width="768"
-                height="1024"
-                loading="lazy"
-                alt="New Year’s Mata Ki Chowki, January 1, 2027, 3 PM to 6 PM. Preeti bhoj will be served."
-              />
-            </button>
+            <p id="no-events" hidden>Check back soon for upcoming invitations.</p>
+            <div class="poster-stack">
+              <button class="poster-back" aria-label="Show next event" hidden>
+                <img loading="lazy" alt="" draggable="false" />
+              </button>
+              <button class="poster" data-open="invite" hidden>
+                <img id="flyer" width="768" height="1024" loading="lazy" alt="" draggable="false" />
+              </button>
+            </div>
+            <div class="slide-nav" hidden>
+              <button class="prev" aria-label="Previous event"></button>
+              <span class="dots" aria-hidden="true"></span>
+              <button class="next" aria-label="Next event"></button>
+            </div>
             <div class="minor">
-              <a data-poster-link>
+              <a data-poster-link hidden>
                 <svg aria-hidden="true" viewBox="0 0 24 24">
                   <rect x="3" y="3" width="18" height="18" rx="3" />
                   <circle cx="8.5" cy="8.5" r="1.5" />
