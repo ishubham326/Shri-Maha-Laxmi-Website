@@ -36,11 +36,22 @@
       <!-- Welcome -->
       <section class="hero">
         <div class="art">
-          <img
-            src="/Desktop/laxmi3.png"
-            alt="Shri Maha Laxmi Maa at the Stoney Creek mandir"
-            fetchpriority="high"
-          />
+          <picture>
+            <source
+              media="(max-width: 740px)"
+              type="image/webp"
+              srcset="/Desktop/laxmi3-mobile.webp"
+              width="1200"
+              height="1655"
+            />
+            <img
+              src="/Desktop/laxmi3.png"
+              width="3094"
+              height="4269"
+              alt="Shri Maha Laxmi Maa at the Stoney Creek mandir"
+              fetchpriority="high"
+            />
+          </picture>
         </div>
         <div class="container">
           <div class="location">
@@ -83,13 +94,22 @@
             <div class="heading">
               <h2>Upcoming events</h2>
             </div>
-            <p id="no-events" hidden>Check back soon for upcoming invitations.</p>
+            <p id="no-events" hidden>
+              Check back soon for upcoming invitations.
+            </p>
             <div class="poster-stack">
               <button class="poster-back" aria-label="Show next event" hidden>
                 <img loading="lazy" alt="" draggable="false" />
               </button>
               <button class="poster" data-open="invite" hidden>
-                <img id="flyer" width="768" height="1024" loading="lazy" alt="" draggable="false" />
+                <img
+                  id="flyer"
+                  width="768"
+                  height="1024"
+                  loading="lazy"
+                  alt=""
+                  draggable="false"
+                />
               </button>
             </div>
             <div class="slide-nav" hidden>
@@ -106,9 +126,7 @@
                 </svg>
                 View poster
               </a>
-              <a class="secondary-link" href="/past-events.html"
-                >Past events</a
-              >
+              <a class="secondary-link" href="/past-events.html">Past events</a>
             </div>
           </section>
           <section id="calendar" data-year="2027">

@@ -179,7 +179,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html:not(.motion-off) {
-    .hero.revealed .art > img {
+    .hero.revealed .art picture > img {
       animation: maa-arrives 850ms ease-out;
     }
     .hero.in-view .art::before {
