@@ -1,14 +1,14 @@
 /*=============== UPCOMING EVENTS ===============*/
-// Each poster uses a .jpg preview and a .png original in Desktop/past-events.
+// Use the same year/filename in Desktop/posters/thumb and Desktop/posters/full.
 // Show invitations through the end of their expiry date in Toronto.
 const upcomingEvents = [
   {
-    poster: "2027/new-year-2027",
+    poster: "2027/new-year-2027.png.webp",
     alt: "New Year’s Mata Ki Chowki, January 1, 2027, 3 PM to 6 PM. Preeti bhoj will be served.",
     expires: "2027-01-01",
   },
   {
-    poster: "weeklyshiv2027",
+    poster: "2027/weeklyshiv2027.png.webp",
     alt: "Shiv Abhishek every Monday, 6 PM to 7 PM, followed by evening aarti.",
     expires: "2027-12-31",
   },
@@ -37,16 +37,15 @@ function setupInvitations() {
   function showPoster(step) {
     index = (index + step + active.length) % active.length;
     const { poster: file, alt } = active[index];
-    const path = "/Desktop/past-events/" + file;
-    flyer.src = path + ".jpg";
+    flyer.src = "/Desktop/posters/thumb/" + file;
     flyer.alt = alt;
     if (active.length > 1) {
       const next = active[(index + 1) % active.length];
-      back.querySelector("img").src = "/Desktop/past-events/" + next.poster + ".jpg";
+      back.querySelector("img").src = "/Desktop/posters/thumb/" + next.poster;
     }
     poster.setAttribute("aria-label", "Enlarge poster · " + alt);
     links.forEach((link) => {
-      link.href = path + ".png";
+      link.href = "/Desktop/posters/full/" + file;
       link.hidden = false;
     });
     dots.querySelectorAll("i").forEach((dot, i) => {
@@ -84,12 +83,12 @@ setupInvitations();
 
 /*=============== ABOUT US PHOTO STACK ===============*/
 const photos = [
-  ["laxmi.jpg", "Maha Laxmi Maa"],
-  ["ganesh.jpg", "Ganesh Ji"],
-  ["shivParvati.jpg", "Shiv Parvati"],
-  ["radhaKrishn.jpg", "Radha Krishna"],
-  ["durga.jpg", "Durga Maa"],
-  ["all.jpg", "All murtis"],
+  ["laxmi.webp", "Maha Laxmi Maa"],
+  ["ganesh.webp", "Ganesh Ji"],
+  ["shivParvati.webp", "Shiv Parvati"],
+  ["radhaKrishn.webp", "Radha Krishna"],
+  ["durga.webp", "Durga Maa"],
+  ["all.webp", "All murtis"],
 ];
 const album = document.querySelector(".album");
 const viewer = document.getElementById("photo");
@@ -111,7 +110,7 @@ function changePhoto(step) {
   album.querySelector(".back-left").src = previewPath(currentPhoto - 1);
   album.querySelector(".back-right").src = previewPath(currentPhoto + 1);
   album.querySelector(".front").src =
-    file === "laxmi.jpg" ? "/Desktop/murtis/" + file : previewPath(currentPhoto);
+    file === "laxmi.webp" ? "/Desktop/murtis/" + file : previewPath(currentPhoto);
   if (viewer.open) loadFullPhoto();
   album.querySelector(".front").alt = viewer.querySelector("img").alt = name;
   stack.setAttribute("aria-label", "Enlarge photo of " + name);
