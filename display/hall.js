@@ -10,8 +10,8 @@
     playlistRefreshMs: 300000,
     scheduleCheckMs: 30000,
     playlistPath: "/display/playlist.json",
-    calendarPath: "/2026-events.json",
-    calendarYear: 2026,
+    calendarPath: "/2027-events.json",
+    calendarYear: 2027,
     calendarMaxItems: 7,
     qr: {
       connectPath: "/connect-with-us",
@@ -22,7 +22,7 @@
         "Hours:\n8:00 AM - 8:00 PM Everyday",
         "Aarti:\n7:00 PM Everyday",
         "E-transfer Donation Email:\n donate@laxmimandir.com",
-        "2026 Calendar:\nlaxmimandir.com/2026-calendar",
+        "2027 Calendar:\nlaxmimandir.com/2027-calendar",
       ],
       calendar: ["1....Event 1", "2....Event 2"],
       qrLabel: "QR",
@@ -93,6 +93,7 @@
     constructor(path, year) {
       this.path = path;
       this.year = year;
+      this.cacheKey = `${STORAGE_KEYS.calendar}-${year}`;
     }
 
     async loadUpcoming(maxItems) {
@@ -130,7 +131,7 @@
     saveLocal(calendarData) {
       try {
         localStorage.setItem(
-          STORAGE_KEYS.calendar,
+          this.cacheKey,
           JSON.stringify(calendarData),
         );
       } catch (error) {
@@ -140,7 +141,7 @@
 
     loadLocal() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEYS.calendar);
+        const raw = localStorage.getItem(this.cacheKey);
         if (!raw) {
           return null;
         }
@@ -743,8 +744,7 @@
         return;
       }
 
-      const now = new Date();
-      const monthName = MONTH_NAMES[now.getMonth()] || "Current";
+      const monthName = MONTH_NAMES[getCalendarDate(this.config.calendarYear).getMonth()];
       dom.calendarHeading.textContent = `Upcoming In ${monthName}`;
     }
 
@@ -1340,17 +1340,19 @@
     return parts.length ? parts : [fallback];
   }
 
-  function getUpcomingCalendarItems(eventsByMonth, year, maxItems) {
+  function getCalendarDate(year, now = new Date()) {
+    // Preview January when the next calendar is published early.
+    return now.getFullYear() < year ? new Date(year, 0, 1) : now;
+  }
+
+  function getUpcomingCalendarItems(eventsByMonth, year, maxItems, now = new Date()) {
+    if (now.getFullYear() > year) {
+      return [`Calendar for ${now.getFullYear()} unavailable.`];
+    }
     const cappedMax = Math.max(1, Number(maxItems) || 7);
-    const now = new Date();
-    const todayDate = now.getDate();
-    const currentYear = now.getFullYear();
-    const targetYear = Number(year);
-    const shouldFilterPastDates = Number.isFinite(targetYear)
-      ? currentYear === targetYear
-      : true;
-    const currentMonth = now.getMonth();
-    const monthName = MONTH_NAMES[currentMonth];
+    const date = getCalendarDate(year, now);
+    const todayDate = date.getDate();
+    const monthName = MONTH_NAMES[date.getMonth()];
     const monthEvents = Array.isArray(eventsByMonth[monthName])
       ? eventsByMonth[monthName]
       : [];
@@ -1360,10 +1362,6 @@
         const day = Number(entry && entry.date);
         if (!Number.isFinite(day) || day < 1 || day > 31) {
           return false;
-        }
-
-        if (!shouldFilterPastDates) {
-          return true;
         }
 
         return day >= todayDate;
@@ -1376,9 +1374,11 @@
 
     const items = visibleEvents.map((entry) => {
       const day = Number(entry.date);
-      const label = formatCalendarLine(day, entry.event);
+      const eventDate = new Date(year, date.getMonth(), day);
       return {
-        text: label,
+        day: String(day).padStart(2, "0"),
+        weekday: eventDate.toLocaleDateString("en-CA", { weekday: "short" }),
+        text: typeof entry.event === "string" ? entry.event.trim() : "",
         important: Boolean(entry.important),
       };
     });
@@ -1408,8 +1408,18 @@
       const tile = document.createElement("p");
       tile.className = "info-tile";
       if (item && typeof item === "object") {
+        let content = tile;
+        if (item.day && item.weekday) {
+          tile.classList.add("calendar-row");
+          const day = document.createElement("strong");
+          day.textContent = item.day;
+          const weekday = document.createElement("small");
+          weekday.textContent = item.weekday;
+          content = document.createElement("span");
+          tile.append(day, weekday, content);
+        }
         setFormattedAsteriskText(
-          tile,
+          content,
           typeof item.text === "string" ? item.text : "",
         );
         if (item.important) {
@@ -1508,12 +1518,6 @@
         : 360;
     const encodedTarget = encodeURIComponent(targetUrl);
     return `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&margin=0&data=${encodedTarget}`;
-  }
-
-  function formatCalendarLine(day, eventName) {
-    const dayText = String(day).padStart(2, "0");
-    const eventText = typeof eventName === "string" ? eventName.trim() : "";
-    return `${dayText}......${eventText}`;
   }
 
   function formatWelcomeTime(date) {

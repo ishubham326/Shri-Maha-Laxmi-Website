@@ -395,4 +395,30 @@ body {
   .info-tile {
     font-size: 1.85vh;
   }
-}/*# sourceMappingURL=hall.css.map */
+}
+
+#event-card .calendar-row {
+  display: grid;
+  grid-template-columns: 2ch 4ch minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 0.65em;
+  font-variant-numeric: tabular-nums;
+}
+
+.calendar-row > strong {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.calendar-row > small {
+  color: #63516f;
+  font-size: 0.85em;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.calendar-row.info-tile-important > span {
+  color: #922d0b;
+}
+
+/*# sourceMappingURL=hall.css.map */

@@ -1,4 +1,4 @@
-const VERSION = "v9";
+const VERSION = "v11";
 const SHELL_CACHE = `sml-display-shell-${VERSION}`;
 const RUNTIME_CACHE = `sml-display-runtime-${VERSION}`;
 
